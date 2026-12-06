@@ -2,6 +2,38 @@
 
 Plugin comunitário experimental para WebODM, de Claudio Capato. Testado pelo autor no WebODM 4.1.1. Prediz e permite confirmar manualmente a posição de GCPs e CHECKs nas fotografias usando orientação OpenSfM. O processamento rápido opcional utiliza PyODX 1.5.14 e NodeODX.
 
+## Capturas de tela
+
+### Interface do GCP Prediction Editor
+
+Editor interativo para importação de pontos de controle,
+gerenciamento de observações nas fotografias, confirmação
+de coordenadas de imagem e exportação para o WebODM.
+
+![Interface do editor](screenshots/01-editor-interface.png)
+
+### Processamento rápido OpenSfM com PyODX
+
+Processamento rápido das orientações utilizando PyODX
+e NodeODX, incluindo o descarte seguro dos dados temporários.
+
+![Processamento PyODX](screenshots/02-pyodx-processing.png)
+
+### Predição progressiva de GCPs e CHECKs
+
+Predição progressiva dos pontos de controle e verificação
+nas fotografias aéreas.
+
+Este exemplo utiliza 165 fotografias e 10 pontos terrestres.
+Tanto os GCPs quanto os CHECKs participam do refinamento
+da predição.
+
+As coordenadas terrestres originais foram ocultadas
+por questões de privacidade.
+
+![Predição progressiva](screenshots/03-progressive-prediction.png)
+
+
 ## Instalação e uso
 
 1. Faça backup dos dados e do plugin anterior. Em Administração → Plugins → Load Plugin (.zip), carregue o ZIP da release, ative e reinicie se necessário. Não mantenha duas versões com o mesmo ID.
