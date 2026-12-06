@@ -2,6 +2,35 @@
 
 A WebODM plugin for predicting and manually confirming ground control point (GCP) image observations using OpenSfM reconstruction and reference coordinates. Optional fast orientation processing uses a registered NodeODX processing node through PyODX. Only confirmed marks are exported. Original survey coordinates are not altered by the prediction offset.
 
+## Screenshots
+
+### GCP Prediction Editor interface
+
+The interactive editor provides tools for importing surveyed 
+control points, managing image observations, confirming pixel 
+coordinates and exporting GCP files for WebODM.
+
+![GCP Prediction Editor interface](screenshots/01-editor-interface.png)
+
+### Fast OpenSfM processing with PyODX
+
+Fast orientation processing using PyODX and NodeODX, 
+including safe cleanup of temporary processing data.
+
+![PyODX processing](screenshots/02-pyodx-processing.png)
+
+### Progressive GCP and checkpoint prediction
+
+Progressive prediction of ground control points and 
+checkpoints on aerial photographs.
+
+This example contains 165 photographs and 10 ground points.
+Both GCPs and checkpoints contribute to prediction refinement.
+
+Original ground coordinates have been masked for privacy.
+
+![Progressive GCP prediction](screenshots/03-progressive-prediction.png)
+
 ## Installation and testing
 
 This is an independent community plugin, tested by its author on WebODM 4.1.1. It is not an official WebODM product. Back up your 0.3.4 plugin, saved marks, orientation JSON files and any persistent plugin data before replacing it. Install the ZIP through Administration → Plugins → Load Plugin (.zip), activate it and restart WebODM if required. Use WebODM 4.1.1 as the tested baseline; the manifest conservatively requires that version. PyODX 1.5.14 remains pinned as in 0.3.4. The plugin ID is unchanged, so do not install both versions simultaneously in the same instance.
