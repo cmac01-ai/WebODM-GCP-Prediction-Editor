@@ -1,0 +1,34 @@
+.gpl-page{max-width:1850px;margin:0 auto;padding:16px 4px 28px;color:#253544}
+.gpl-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.gpl-head h3{margin-top:6px}
+.gpl-toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e2e8eb}
+.gpl-toolbar>label{font-size:12px;font-weight:600;margin:0}.gpl-toolbar select{min-width:260px;max-width:420px}
+.gpl-filelabel{position:relative;overflow:hidden;cursor:pointer;font-weight:normal!important;font-size:14px!important}
+.gpl-filelabel input{position:absolute;left:-9999px;opacity:0}
+.gpl-coordinate-settings{align-items:center}.gpl-coordinate-settings input.form-control{height:34px}.gpl-coordinate-settings label{margin-right:8px}
+.gpl-settings{padding:10px;border:1px solid #ddd;margin-bottom:6px}.gpl-settings summary{cursor:pointer;margin-bottom:8px}
+.gpl-workspace{display:grid;grid-template-columns:minmax(315px,36%) minmax(0,1fr);gap:14px;margin-top:12px}
+.gpl-side{min-width:0}.gpl-side h4{font-size:15px;font-weight:700;margin:10px 0 7px}
+.gpl-table-scroll{height:285px;overflow:auto;border:1px solid #d5dce0}
+.gpl-points{font-size:11px;margin:0;white-space:nowrap}.gpl-points td{cursor:pointer}.gpl-points th{position:sticky;top:0;background:#eaf0f3;z-index:1}.gpl-points .gpl-selected{background:#d3eaff!important;font-weight:700}
+.gpl-images{height:380px;overflow:auto;border:1px solid #d5dce0;margin-top:6px;background:#fafafa}
+.gpl-imageitem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ebebeb;background:transparent;padding:7px 9px;font:13px monospace;color:#283a43}.gpl-imageitem:hover{background:#e9f2f7}.gpl-imageitem.active{background:#236190;color:white}
+.gpl-viewbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:7px 8px;background:#f0f4f6;font-size:12px;font-weight:700}.gpl-view-actions{display:flex;gap:5px;flex-wrap:wrap}
+.gpl-view{height:650px;min-height:350px;position:relative;background:#1d242a;overflow:hidden;touch-action:none;cursor:crosshair}.gpl-view canvas{display:block;touch-action:none;width:100%;height:100%}
+#gpl-empty{position:absolute;left:0;right:0;top:46%;color:#becad1;text-align:center;pointer-events:none}
+.gpl-hint{font-size:12px;line-height:1.5;padding-top:8px;color:#5c6a74}.gpl-foot{padding:8px;background:#edf3f6;border-left:3px solid #3a7b98;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1050px){.gpl-workspace{grid-template-columns:1fr}.gpl-images{height:150px}.gpl-table-scroll{height:225px}.gpl-view{height:60vh}}
+
+/* Orientação offline independente do índice tasks.json */
+.gpl-orientation-local {border:1px solid #cdd9e2;border-radius:4px;padding:10px 12px;margin:10px 0;background:#f6f9fb}
+.gpl-local-title{margin-bottom:9px}
+.gpl-local-title small{margin-left:8px}
+#gpl-local-status{font-size:12px}
+
+/* Processo OpenSfM rápido via PyODX */
+.gpl-fast-panel{border:1px solid #aac5d8;border-radius:5px;padding:12px 14px;background:#f5f9fc;margin:12px 0}
+.gpl-fast-panel summary{cursor:pointer;font-size:15px;color:#174b70}
+.gpl-fast-panel>p{margin:12px 0 4px}
+.gpl-fast-panel .gpl-toolbar{align-items:end}
+.gpl-fast-panel .gpl-toolbar input{height:34px}
+.gpl-fast-state{padding:7px 0;font-size:13px}
+#gpl-fast-uuid{margin-left:12px;overflow-wrap:anywhere}

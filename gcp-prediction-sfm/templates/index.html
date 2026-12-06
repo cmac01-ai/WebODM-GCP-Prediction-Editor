@@ -1,0 +1,87 @@
+{% extends "app/plugins/templates/base.html" %}
+{% block content %}
+<div class="gpl-page" id="gpl-root" data-admin="{% if is_admin %}true{% else %}false{% endif %}">
+  <div class="gpl-head"><h3><i class="fa fa-crosshairs"></i> GCP Prediction Editor</h3><span class="label label-primary">Plugin 0.4.0 — experimental</span></div>
+  <div class="gpl-toolbar"><label><span>Idioma</span> <select id="gpl-language" class="form-control"></select></label></div>
+  {{ gcp_languages|json_script:"gpl-language-data" }}
+  <p class="text-muted">Orientações da tarefa WebODM; fotografias abertas localmente no navegador; somente as marcações confirmadas são exportadas.</p>
+  <div id="gpl-banner" class="alert alert-info" role="status">Localizando tarefas...</div>
+  <details id="gpl-settings" class="gpl-settings" style="display:none"><summary>Configurar raiz NodeODX (superusuário)</summary>
+    <div class="input-group"><input type="text" class="form-control" id="gpl-dir" placeholder="/path/to/nodeodx/data"><span class="input-group-btn"><button class="btn btn-default" id="gpl-save" type="button">Salvar raiz</button></span></div>
+  </details>
+  {% if is_admin %}
+  <details id="gpl-fast-panel" class="gpl-fast-panel" open>
+    <summary><strong>Processamento rápido OpenSfM com PyODX</strong></summary>
+    <p class="text-muted">Cria uma tarefa diretamente no NodeODX e recupera as orientações pelo <code>all.zip</code>, sem alterar o ODX. Nesta versão, as fotografias precisam estar em uma pasta acessível ao servidor WebODM. Requer superusuário. Host, porta e token são obtidos do cadastro do nó, sem expor o token ao navegador.</p>
+    <div class="gpl-toolbar">
+      <label>Nó de processamento WebODM <select id="gpl-fast-node" class="form-control" style="min-width:245px"><option value="">Aguardando script...</option></select></label>
+      <button class="btn btn-default" type="button" id="gpl-fast-nodes-refresh" title="Atualizar nós cadastrados">Atualizar nós</button>
+      <label>Pasta das fotos no servidor <input id="gpl-fast-photos" class="form-control" placeholder="/path/to/photos" size="34"></label>
+      <button class="btn btn-default" type="button" id="gpl-fast-check">Testar conexão</button>
+      <button class="btn btn-primary" type="button" id="gpl-fast-start">Processar orientação rápida</button>
+    </div>
+    <div class="gpl-fast-state" role="status">
+      <div id="gpl-fast-message">Nenhuma tarefa rápida iniciada.</div>
+      <div class="progress" style="margin:9px 0 5px"><div class="progress-bar" id="gpl-fast-bar" style="width:0%">0%</div></div>
+      <button class="btn btn-success btn-sm" id="gpl-fast-load" type="button" disabled>Carregar orientação gerada</button>
+      <button class="btn btn-warning btn-sm" id="gpl-fast-discard" type="button" disabled title="Apagar apenas os arquivos temporários da tarefa rápida no NodeODX">Descartar processamento temporário</button>
+      <span class="text-muted" id="gpl-fast-uuid"></span>
+      <p class="small text-muted" style="margin-top:8px">O descarte apaga somente a tarefa temporária no NodeODX após verificar os JSONs preservados no servidor. Não apaga as fotos originais, os JSONs salvos ou tarefas normais do WebODM.</p>
+      <p class="small text-muted" style="margin-top:8px">Selecione também a pasta das fotografias no botão <strong>Selecionar pasta de fotos</strong> abaixo para visualizá-las localmente. Processamentos PyODX não aparecem automaticamente na lista de tarefas normais do WebODM.</p>
+    </div>
+  </details>
+  {% endif %}
+  <div class="gpl-toolbar">
+    <label>Tarefa WebODM <select class="form-control" id="gpl-task"><option value="">Carregando tarefas...</option></select></label>
+    <button class="btn btn-primary" id="gpl-load" type="button">Carregar orientação</button>
+    <button class="btn btn-default" id="gpl-refresh" type="button">Atualizar tarefas</button>
+    <label class="gpl-filelabel btn btn-default">Selecionar pasta de fotos <input id="gpl-photos" type="file" accept="image/*,.jpg,.jpeg,.JPG,.JPEG" webkitdirectory directory multiple></label>
+    <span id="gpl-photo-count" class="text-muted">Nenhuma pasta selecionada</span>
+  </div>
+  <div class="gpl-orientation-local">
+    <div class="gpl-local-title"><strong>Ou carregar orientação salva no computador</strong> <small class="text-muted">Sem usar a raiz NodeODX ou enviar os JSONs ao servidor</small></div>
+    <div class="gpl-toolbar">
+      <label class="gpl-filelabel btn btn-default">Selecionar reconstruction.json<input id="gpl-reconstruction-file" type="file" accept=".json,application/json"></label>
+      <label class="gpl-filelabel btn btn-default">Selecionar reference_lla.json<input id="gpl-reference-file" type="file" accept=".json,application/json"></label>
+      <button class="btn btn-primary" id="gpl-load-local" type="button">Carregar orientação salva</button>
+      <span id="gpl-local-status" class="text-muted">Escolha os dois arquivos da mesma reconstrução.</span>
+    </div>
+  </div>
+  <div class="gpl-toolbar">
+    <label class="gpl-filelabel btn btn-default">Importar CSV de pontos<input id="gpl-csv" type="file" accept=".csv,.txt,text/csv"></label>
+    <label class="gpl-filelabel btn btn-default">Abrir marcações JSON<input id="gpl-project" type="file" accept=".json,application/json"></label>
+    <button class="btn btn-default" id="gpl-save-project" type="button">Salvar marcações JSON</button>
+    <button class="btn btn-success" id="gpl-export" type="button">Exportar gcp_list.txt</button>
+  </div>
+  <div class="gpl-toolbar gpl-coordinate-settings">
+    <label>SRC / CRS <input id="gpl-crs" class="form-control" value="EPSG:31983" placeholder="EPSG:31983" size="13"></label>
+    <label>Deslocamento vertical apenas da predição (m) <input id="gpl-vertical" type="number" step="0.01" value="0" class="form-control" style="width:108px"></label>
+    <label><input type="checkbox" id="gpl-show-pred" checked> Exibir previsões (+)</label>
+    <button class="btn btn-default" id="gpl-refit" type="button">Recalcular predição</button>
+    <span class="text-muted" id="gpl-align-info">Ajuste: aguardando marcações.</span>
+  </div>
+  <div class="gpl-workspace">
+    <div class="gpl-side">
+      <h4>Pontos de controle <span id="gpl-points-count" class="text-muted"></span></h4>
+      <div class="gpl-table-scroll"><table class="table table-condensed table-striped gpl-points"><thead><tr><th>Ponto</th><th title="Marcado = checkpoint">Check</th><th>X</th><th>Y</th><th>Z</th><th>Marcas</th></tr></thead><tbody id="gpl-points"></tbody></table></div>
+      <h4>Fotografias <span id="gpl-images-count" class="text-muted"></span></h4>
+      <input id="gpl-filter" type="search" class="form-control" placeholder="Filtrar fotos por nome...">
+      <div id="gpl-images" class="gpl-images"></div>
+    </div>
+    <div class="gpl-main">
+      <div class="gpl-viewbar">
+        <span id="gpl-current">Selecione uma tarefa, uma pasta de imagens e um ponto</span>
+        <div class="gpl-view-actions">
+          <button id="gpl-focus" class="btn btn-default btn-sm" type="button">Centralizar ponto</button>
+          <button id="gpl-next" class="btn btn-default btn-sm" type="button">Próxima foto</button>
+          <button id="gpl-fit" class="btn btn-default btn-sm" type="button">Ajustar imagem</button>
+          <button id="gpl-undo" class="btn btn-warning btn-sm" type="button">Remover marcação</button>
+        </div>
+      </div>
+      <div id="gpl-view" class="gpl-view"><canvas id="gpl-canvas"></canvas><div id="gpl-empty">Selecione uma fotografia à esquerda.</div></div>
+      <p class="gpl-hint">Clique esquerdo: <strong>confirmar posição do ponto selecionado</strong> · Arraste: mover imagem · Roda do mouse: zoom · <strong>+</strong> azul: previsão · <strong>+</strong> vermelho: marcação confirmada. Use o JPEG original (sem recortes).</p>
+      <div class="gpl-foot" id="gpl-foot">Nenhuma marcação selecionada.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

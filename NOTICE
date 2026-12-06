@@ -1,0 +1,6 @@
+GCP Prediction Editor
+Copyright (c) 2026 Claudio Capato
+SPDX-License-Identifier: AGPL-3.0-only
+Source: https://github.com/cmac01-ai/WebODM-GCP-Prediction-Editor
+External dependencies are not included in this archive and retain their own licenses. PyODX 1.5.14: BSD-3-Clause, https://github.com/WebODM/PyODX. WebODM: AGPL-3.0, https://github.com/WebODM/WebODM.
+This plugin is an independent community project.

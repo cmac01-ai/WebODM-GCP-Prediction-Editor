@@ -1,0 +1,18 @@
+{
+  "name": "GCP Prediction Editor",
+  "webodmMinVersion": "4.1.1",
+  "description": "Progressive GCP and checkpoint image-coordinate prediction and editing using OpenSfM and optional PyODX processing.",
+  "version": "0.4.0",
+  "author": "Claudio Capato",
+  "email": "claudio.capato@ieng.eng.br",
+  "repository": "https://github.com/cmac01-ai/WebODM-GCP-Prediction-Editor",
+  "tags": [
+    "gcp",
+    "opensfm",
+    "editor",
+    "pyodx"
+  ],
+  "homepage": "https://github.com/cmac01-ai/WebODM-GCP-Prediction-Editor",
+  "experimental": true,
+  "deprecated": false
+}
